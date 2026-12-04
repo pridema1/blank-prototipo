@@ -56,8 +56,11 @@ h2{font-size:clamp(44px,7vw,112px)}
 .pattern{position:absolute;inset:-4vh -4vw;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:22px 18px;opacity:1;pointer-events:none}
 .pattern .bshape{height:150px;color:#EDEBE5}
 .hero-mask{position:relative;width:min(30vw,300px);height:min(44vw,440px);border-radius:0;overflow:hidden;will-change:width,height,border-radius;z-index:2}
-.hero-mask img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.25)}
 .hero-mask .cover-b{position:absolute;inset:0;color:var(--charcoal)}
+/* each lobe of the B shows its half of the same image, so the photo opens inside the B */
+.hero-mask .cover-b span{position:relative;overflow:hidden}
+.hero-mask .cover-b img{position:absolute;left:0;top:0;width:100%;height:200%;max-width:none;object-fit:cover;opacity:0;transform:scale(1.25)}
+.hero-mask .cover-b span:last-child img{top:-100%}
 .hero-mask .cover-word{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-family:var(--display);font-weight:400;font-size:clamp(18px,2.2vw,28px);letter-spacing:.02em}
 .hero-copy{position:absolute;z-index:3;left:var(--gutter);right:var(--gutter);bottom:clamp(40px,9vh,100px);color:#fff;pointer-events:none}
 .hero-copy h1{font-size:clamp(64px,14vw,240px);font-weight:800;letter-spacing:-.055em;line-height:.82}

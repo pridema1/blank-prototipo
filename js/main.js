@@ -68,9 +68,9 @@
     document.querySelector('.hero').style.height = 'auto';
     const m = document.getElementById('heroMask');
     Object.assign(m.style, { width: '100vw', height: '100svh', borderRadius: 0 });
-    m.querySelector('img').style.cssText = 'opacity:1;transform:none';
+    m.querySelectorAll('img').forEach(i => i.style.cssText = 'opacity:1;transform:none');
+    m.querySelectorAll('.cover-b span').forEach(s => s.style.borderRadius = 0);
     m.querySelector('.cover-word').style.display = 'none';
-    m.querySelector('.cover-b').style.display = 'none';
     document.getElementById('heroShade').style.opacity = 1;
     return;
   }
@@ -115,14 +115,18 @@
      .from('#scrollHint', { opacity: 0, duration: 1 }, 1.2);
   gsap.set('.hero-copy .line > span', { yPercent: 110 });
 
+  /* B lobes: explicit pixel radius so they flatten smoothly into a full-bleed rectangle */
+  const lobes = mask.querySelectorAll('.cover-b span'), heroImgs = mask.querySelectorAll('.cover-b img');
+  gsap.set(lobes, { borderRadius: (i, el) => { const r = el.offsetHeight / 2; return `0px ${r}px ${r}px 0px`; } });
+
   const heroTl = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: 1 } });
   heroTl.to('#scrollHint', { opacity: 0, duration: .1 }, 0)
         .to('.cover-word', { opacity: 0, duration: .15 }, 0)
-        .to('.cover-b', { opacity: 0, duration: .2 }, .05)
         .to('#pattern', { scale: 1.15, opacity: 0, duration: .6 }, 0)
-        .to(mask.querySelector('img'), { opacity: 1, duration: .25 }, .05)
-        .to(mask, { width: '100vw', height: '100vh', borderRadius: '0px 0px 0px 0px', ease: 'power2.inOut', duration: .6 }, 0)
-        .to(mask.querySelector('img'), { scale: 1, ease: 'power2.inOut', duration: .8 }, 0)
+        .to(heroImgs, { opacity: 1, duration: .2 }, .02)
+        .to(mask, { width: '100vw', height: '100vh', ease: 'power2.inOut', duration: .6 }, 0)
+        .to(lobes, { borderRadius: '0px 0px 0px 0px', ease: 'power2.in', duration: .55 }, .05)
+        .to(heroImgs, { scale: 1, ease: 'power2.inOut', duration: .8 }, 0)
         .to('#heroShade', { opacity: 1, duration: .3 }, .4)
         .to('.hero-copy .line > span', { yPercent: 0, stagger: .08, ease: 'power3.out', duration: .3 }, .55)
         .to('#heroMeta', { opacity: 1, duration: .2 }, .7);
