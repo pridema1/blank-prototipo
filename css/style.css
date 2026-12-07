@@ -336,3 +336,14 @@ footer ul{list-style:none;display:grid;gap:8px}
 .sw[aria-pressed="true"]{transform:scale(1.15)}
 .sw[aria-pressed="true"]::after{display:none}
 @media (max-width:640px){.map{border-radius:0}}
+
+/* Depoimentos (YouTube carregado só ao clicar) */
+.deps{padding-block:clamp(90px,11vw,170px)}
+.dep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:clamp(16px,2vw,28px);margin:clamp(40px,5vw,70px) 0 40px}
+.dep .yt,.dep iframe{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#000;cursor:pointer;overflow:hidden}
+.dep .yt img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.dep .yt:hover img{transform:scale(1.04)}
+.dep .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,255,255,.92)}
+.dep .play::after{content:"";position:absolute;left:26px;top:20px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent var(--navy)}
+.dep figcaption{margin-top:14px;font-size:15px;font-weight:500;line-height:1.4}
+@media (min-width:1200px){.dep-grid{grid-template-columns:repeat(5,1fr)}}

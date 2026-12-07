@@ -50,15 +50,31 @@
   if (LEAD_WHATSAPP) document.querySelectorAll('[data-wa]').forEach(a => {
     a.href = wa(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener';
   });
-  document.querySelectorAll('.js-lead').forEach(f => f.addEventListener('submit', e => {
+  /* Formulários de lead → e-mail de contato (via FormSubmit) */
+  const LEAD_EMAIL = 'contato@construtorajust.com.br';
+  document.querySelectorAll('.js-lead').forEach(f => f.addEventListener('submit', async e => {
     e.preventDefault();
-    const note = f.querySelector('.form-note');
+    const note = f.querySelector('.form-note'), btn = f.querySelector('[type=submit]');
     if (!f.nome.value.trim() || !f.tel.value.trim()) { note.textContent = 'Preencha nome e WhatsApp para continuar.'; return; }
-    const email = f.email && f.email.value.trim(), int = f.int && f.int.value;
-    const txt = `Olá! Sou ${f.nome.value.trim()} (${f.tel.value.trim()}${email ? ', ' + email : ''}).` + (int ? `\nInteresse: ${int}.` : '') + '\nQuero receber a tabela e as condições do Blank.';
-    if (!LEAD_WHATSAPP) { note.textContent = 'Protótipo: o canal de atendimento ainda não foi configurado.'; return; }
-    window.open(wa(txt), '_blank', 'noopener');
-    note.textContent = 'Abrimos o WhatsApp com a sua mensagem. Obrigado!';
+    const data = { _subject: 'Novo lead — Blank', _template: 'table', _captcha: 'false', Empreendimento: 'Blank', Nome: f.nome.value.trim(), WhatsApp: f.tel.value.trim() };
+    if (f.email && f.email.value.trim()) data['E-mail'] = f.email.value.trim();
+    if (f.int) data.Interesse = f.int.value;
+    btn.disabled = true; note.textContent = 'Enviando…';
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/' + LEAD_EMAIL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+      if (!r.ok) throw 0;
+      f.reset(); note.textContent = 'Recebemos seu contato! Um consultor fala com você em breve.';
+    } catch {
+      note.textContent = 'Não foi possível enviar agora. Fale com a gente pelo WhatsApp.';
+    } finally { btn.disabled = false; }
+  }));
+
+  /* Depoimentos: carrega o vídeo do YouTube só ao clicar */
+  document.querySelectorAll('[data-yt]').forEach(b => b.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+    f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+    b.replaceWith(f);
   }));
 
   /* Word splitting for scrub reveals */
