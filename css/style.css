@@ -220,7 +220,7 @@ section{position:relative}
 .cta-row{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;margin-top:clamp(40px,5vw,70px);padding-top:30px;border-top:1px solid rgba(255,255,255,.2)}
 .cta-row p{color:rgba(255,255,255,.75);max-width:46ch;font-size:clamp(16px,1.3vw,19px)}
 .intro .btn{margin-top:4px}
-.manifesto .alem span:nth-child(2){color:transparent;-webkit-text-stroke:1.5px #fff;padding-left:1em}
+.manifesto .alem span:nth-child(2){color:var(--navy);-webkit-text-stroke:3px #fff;paint-order:stroke fill;padding-left:1em}
 
 /* ---------- CONTATO ---------- */
 .contato{padding-block:clamp(90px,11vw,170px)}
@@ -284,6 +284,13 @@ footer ul{list-style:none;display:grid;gap:8px}
   .hero-mask{width:46vw;height:66vw}
   .tab{padding-right:16px;margin-right:16px;font-size:14px}
   .map{border-radius:0 200px 200px 0}
+  .hero-meta{display:none}
+  .hero-cta{gap:8px}
+  .hero-cta .pill{padding:8px 13px;font-size:12px;letter-spacing:.02em}
+  .hero-cta .btn{margin:6px 0 0}
+  .swatches{gap:10px}
+  .sw{width:44px;height:44px;border-radius:0 22px 22px 0}
+  .sw[aria-pressed="true"]::after{inset:-5px;border-radius:0 28px 28px 0}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
