@@ -114,6 +114,7 @@
      .from('.cover-word', { opacity: 0, y: 10, duration: 1 }, .9)
      .from('#scrollHint', { opacity: 0, duration: 1 }, 1.2);
   gsap.set('.hero-copy .line > span', { yPercent: 110 });
+  gsap.set('#heroCta', { opacity: 0, y: 24 });
 
   /* B lobes: explicit pixel radius so they flatten smoothly into a full-bleed rectangle */
   const lobes = mask.querySelectorAll('.cover-b span'), heroImgs = mask.querySelectorAll('.cover-b img');
@@ -129,6 +130,7 @@
         .to(heroImgs, { scale: 1, ease: 'power2.inOut', duration: .8 }, 0)
         .to('#heroShade', { opacity: 1, duration: .3 }, .4)
         .to('.hero-copy .line > span', { yPercent: 0, stagger: .08, ease: 'power3.out', duration: .3 }, .55)
+        .to('#heroCta', { opacity: 1, y: 0, ease: 'power3.out', duration: .25 }, .68)
         .to('#heroMeta', { opacity: 1, duration: .2 }, .7);
 
   /* Generic reveals */
