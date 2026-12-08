@@ -1,6 +1,21 @@
 (() => {
   /* Número de WhatsApp que recebe os leads (somente dígitos, com DDI+DDD). Vazio = desativado no protótipo. */
-  const LEAD_WHATSAPP = '554491594021';
+  const LEAD_WHATSAPP = '5544991594021';
+
+  /* Cookies (LGPD): mapa do Google só carrega após aceite */
+  const bar = document.getElementById('cookieBar');
+  const applyConsent = ok => document.querySelectorAll('[data-consent-src]').forEach(f => {
+    if (ok && !f.src) f.src = f.dataset.consentSrc;
+    f.closest('.map') && f.closest('.map').classList.toggle('no-consent', !ok);
+  });
+  const choice = localStorage.getItem('cookies');
+  applyConsent(choice === 'aceitar');
+  if (!choice) bar.hidden = false;
+  bar.addEventListener('click', e => {
+    const b = e.target.closest('[data-cookie]'); if (!b) return;
+    localStorage.setItem('cookies', b.dataset.cookie); bar.hidden = true; applyConsent(b.dataset.cookie === 'aceitar');
+  });
+  document.querySelectorAll('[data-open-cookies]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); bar.hidden = false; }));
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.getElementById('yr').textContent = new Date().getFullYear();
@@ -55,9 +70,9 @@
   document.querySelectorAll('.js-lead').forEach(f => f.addEventListener('submit', async e => {
     e.preventDefault();
     const note = f.querySelector('.form-note'), btn = f.querySelector('[type=submit]');
-    if (!f.nome.value.trim() || !f.tel.value.trim()) { note.textContent = 'Preencha nome e WhatsApp para continuar.'; return; }
+    if (!f.nome.value.trim() || !f.tel.value.trim() || !f.email.checkValidity() || !f.email.value.trim()) { note.textContent = 'Preencha nome, WhatsApp e um e-mail válido para continuar.'; return; }
     const data = { _subject: 'Novo lead — Blank', _template: 'table', _captcha: 'false', Empreendimento: 'Blank', Nome: f.nome.value.trim(), WhatsApp: f.tel.value.trim() };
-    if (f.email && f.email.value.trim()) data['E-mail'] = f.email.value.trim();
+    data['E-mail'] = f.email.value.trim();
     if (f.int) data.Interesse = f.int.value;
     btn.disabled = true; note.textContent = 'Enviando…';
     try {
@@ -179,7 +194,6 @@
     gsap.to(o, { v: end, duration: 2.2, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' }, onUpdate: () => el.textContent = countFmt(o.v, dec) });
   });
   gsap.from('.stat', { y: 40, opacity: 0, stagger: .08, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.stats-grid', start: 'top 80%' } });
-  gsap.to('#marquee', { xPercent: -30, ease: 'none', scrollTrigger: { trigger: '.stats', start: 'top bottom', end: 'bottom top', scrub: true } });
 
   /* Word-by-word scrub */
   gsap.utils.toArray('[data-words]').forEach(p => {
@@ -187,7 +201,6 @@
   });
 
   /* Distance bars */
-  gsap.from('.dist .bar i', { scaleX: 0, duration: 1.6, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: '.dist', start: 'top 80%' } });
 
   /* Door entrance: halves slide in */
   gsap.from('.door .top', { x: -60, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.door', start: 'top 80%' } });

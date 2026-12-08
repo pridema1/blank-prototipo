@@ -347,3 +347,32 @@ footer ul{list-style:none;display:grid;gap:8px}
 .dep .play::after{content:"";position:absolute;left:26px;top:20px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent var(--navy)}
 .dep figcaption{margin-top:14px;font-size:15px;font-weight:500;line-height:1.4}
 @media (min-width:1200px){.dep-grid{grid-template-columns:repeat(5,1fr)}}
+
+/* Cookies e LGPD */
+.cookie-bar{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:760px;margin-inline:auto;display:flex;gap:18px;align-items:center;background:#fff;color:#222;padding:16px 20px;box-shadow:0 12px 40px rgba(0,0,0,.18);font-size:14px;line-height:1.5}
+.cookie-bar[hidden]{display:none}
+.cookie-bar a{text-decoration:underline}
+.cookie-bar div{display:flex;gap:8px;flex:none}
+.cookie-bar button{font:inherit;font-weight:600;padding:10px 16px;border:1px solid #ccc;background:#fff;cursor:pointer;color:#222}
+.cookie-bar .ok{background:#0B1B36;border-color:#0B1B36;color:#fff}
+.form-legal{font-size:12px;opacity:.75;margin-top:8px}
+.form-legal a{text-decoration:underline}
+.quick-form .form-legal{grid-column:1/-1;margin:0}
+.map .map-fallback{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:30px;font-size:15px;text-decoration:underline}
+.map.no-consent .map-fallback{display:grid}
+.quick-form{grid-template-columns:1.2fr 1fr 1fr 1fr auto}
+@media (max-width:1050px){.quick-form{grid-template-columns:1fr}}
+@media (max-width:640px){.cookie-bar{flex-direction:column;align-items:stretch;bottom:70px}.cookie-bar div{justify-content:flex-end}}
+
+/* Ajustes 08/12: tempos a pé e de carro, "Pronto para morar", lazer sem B, vídeos maiores */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.times-list li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}
+.times-list .place{font-family:var(--display);font-size:clamp(20px,1.8vw,26px);font-weight:500;letter-spacing:-.02em;line-height:1.2}
+.times-list .times{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;flex:none}
+.times-list em{display:inline-flex;align-items:center;gap:6px;font-style:normal;font-weight:600;font-size:15px;padding:7px 12px;border-radius:999px;background:var(--paper-2);white-space:nowrap}
+.times-list em svg{width:18px;height:18px;color:var(--navy)}
+.ready{margin-top:clamp(60px,8vw,110px);text-align:center;font-family:var(--display);font-size:clamp(48px,10vw,170px);font-weight:800;letter-spacing:-.05em;line-height:1;color:#fff}
+.hcard:nth-child(even) .ph{-webkit-mask:none;mask:none;border-radius:0}
+@media (min-width:1200px){.dep-grid{grid-template-columns:repeat(3,1fr)}}
+.dep figcaption{font-size:16px}
+@media (max-width:640px){.times-list li{flex-direction:column;align-items:flex-start;gap:10px}.times-list .times{justify-content:flex-start}}
