@@ -376,3 +376,5 @@ footer ul{list-style:none;display:grid;gap:8px}
 @media (min-width:1200px){.dep-grid{grid-template-columns:repeat(3,1fr)}}
 .dep figcaption{font-size:16px}
 @media (max-width:640px){.times-list li{flex-direction:column;align-items:flex-start;gap:10px}.times-list .times{justify-content:flex-start}}
+.tour{cursor:pointer;transition:transform .6s var(--ease)}
+.tour:hover{transform:scale(1.01)}
