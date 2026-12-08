@@ -378,3 +378,5 @@ footer ul{list-style:none;display:grid;gap:8px}
 @media (max-width:640px){.times-list li{flex-direction:column;align-items:flex-start;gap:10px}.times-list .times{justify-content:flex-start}}
 .tour{cursor:pointer;transition:transform .6s var(--ease)}
 .tour:hover{transform:scale(1.01)}
+.tour{max-width:760px;margin-inline:auto}
+.tour b{font-size:clamp(48px,6vw,96px)}
