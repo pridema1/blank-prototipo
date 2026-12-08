@@ -380,3 +380,7 @@ footer ul{list-style:none;display:grid;gap:8px}
 .tour:hover{transform:scale(1.01)}
 .tour{max-width:760px;margin-inline:auto}
 .tour b{font-size:clamp(48px,6vw,96px)}
+.tour{width:min(60vw,300px);max-width:none;aspect-ratio:300/440;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 440' preserveAspectRatio='none'%3E%3Cpath d='M0 0H190A110 110 0 0 1 190 220A110 110 0 0 1 190 440H0Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 440' preserveAspectRatio='none'%3E%3Cpath d='M0 0H190A110 110 0 0 1 190 220A110 110 0 0 1 190 440H0Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.tour div{padding-right:22%}
+.tour b{font-size:64px}
+.tour span{display:block;font-size:11px;letter-spacing:.18em;line-height:1.6;margin-top:8px}
