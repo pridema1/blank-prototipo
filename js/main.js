@@ -106,7 +106,6 @@
     Object.assign(m.style, { width: '100vw', height: '100svh', borderRadius: 0 });
     m.querySelectorAll('img').forEach(i => i.style.cssText = 'opacity:1;transform:none');
     m.querySelectorAll('.cover-b span').forEach(s => s.style.borderRadius = 0);
-    m.querySelector('.cover-word').style.display = 'none';
     document.getElementById('heroShade').style.opacity = 1;
     return;
   }
@@ -147,7 +146,6 @@
   const tl0 = gsap.timeline({ defaults: { ease: 'expo.out' } });
   tl0.from('#pattern .bshape', { opacity: 0, y: 20, duration: 1.2, stagger: { each: .015, from: 'center', grid: 'auto' } })
      .from(mask, { scaleY: 0, transformOrigin: 'bottom', duration: 1.3 }, .2)
-     .from('.cover-word', { opacity: 0, y: 10, duration: 1 }, .9)
      .from('#scrollHint', { opacity: 0, duration: 1 }, 1.2);
   gsap.set('.hero-copy .line > span', { yPercent: 110 });
   gsap.set('#heroCta', { opacity: 0, y: 24 });
@@ -158,7 +156,6 @@
 
   const heroTl = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: 1 } });
   heroTl.to('#scrollHint', { opacity: 0, duration: .1 }, 0)
-        .to('.cover-word', { opacity: 0, duration: .15 }, 0)
         .to('#pattern', { scale: 1.15, opacity: 0, duration: .6 }, 0)
         .to(heroImgs, { opacity: 1, duration: .2 }, .02)
         .to(mask, { width: '100vw', height: '100vh', ease: 'power2.inOut', duration: .6 }, 0)
