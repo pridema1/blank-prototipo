@@ -384,3 +384,6 @@ footer ul{list-style:none;display:grid;gap:8px}
 .tour div{padding-right:22%}
 .tour b{font-size:64px}
 .tour span{display:block;font-size:11px;letter-spacing:.18em;line-height:1.6;margin-top:8px}
+/* Depoimentos em galeria horizontal, como a das áreas comuns */
+.dep-scroll{padding-block:clamp(40px,5vw,70px) clamp(80px,10vw,120px)}
+.dep-scroll .dep{margin:0}

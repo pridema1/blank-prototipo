@@ -207,21 +207,22 @@
     gsap.fromTo(s, { xPercent: 12 * s.dataset.slide }, { xPercent: -6 * s.dataset.slide, ease: 'none', scrollTrigger: { trigger: '.alem', start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
-  /* Horizontal gallery (desktop pinned, mobile swipe) */
+  /* Galerias horizontais: áreas comuns e depoimentos (desktop fixa e rola de lado, celular arrasta) */
   const mm = gsap.matchMedia();
-  mm.add('(min-width: 801px)', () => {
-    const track = document.getElementById('htrack');
-    const dist = () => track.scrollWidth - innerWidth;
-    gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#hscroll', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true,
-      onUpdate: s => gsap.set('#hbar', { scaleX: s.progress }) } });
-  });
-  mm.add('(max-width: 800px)', () => {
-    const hs = document.getElementById('hscroll');
-    hs.style.overflowX = 'auto'; hs.style.scrollSnapType = 'x mandatory';
-    document.querySelectorAll('.hcard').forEach(c => c.style.scrollSnapAlign = 'center');
-    const fn = () => gsap.set('#hbar', { scaleX: hs.scrollLeft / (hs.scrollWidth - hs.clientWidth) });
-    hs.addEventListener('scroll', fn, { passive: true });
-    return () => hs.removeEventListener('scroll', fn);
+  document.querySelectorAll('.hscroll').forEach(hs => {
+    const track = hs.querySelector('.htrack'), bar = hs.querySelector('.hprogress i');
+    mm.add('(min-width: 801px)', () => {
+      const dist = () => track.scrollWidth - innerWidth;
+      gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: hs, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true,
+        onUpdate: s => gsap.set(bar, { scaleX: s.progress }) } });
+    });
+    mm.add('(max-width: 800px)', () => {
+      hs.style.overflowX = 'auto'; hs.style.scrollSnapType = 'x mandatory';
+      hs.querySelectorAll('.hcard').forEach(c => c.style.scrollSnapAlign = 'center');
+      const fn = () => gsap.set(bar, { scaleX: hs.scrollLeft / (hs.scrollWidth - hs.clientWidth) });
+      hs.addEventListener('scroll', fn, { passive: true });
+      return () => hs.removeEventListener('scroll', fn);
+    });
   });
 
   addEventListener('load', () => ScrollTrigger.refresh());
