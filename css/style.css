@@ -387,3 +387,5 @@ footer ul{list-style:none;display:grid;gap:8px}
 /* Depoimentos em galeria horizontal, como a das áreas comuns */
 .dep-scroll{padding-block:clamp(40px,5vw,70px) clamp(80px,10vw,120px)}
 .dep-scroll .dep{margin:0}
+/* Ícones das redes sem borda */
+.socials a{border:0}
