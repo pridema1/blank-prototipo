@@ -251,9 +251,6 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding-block:70px 40px;
 footer h4{font-family:var(--body);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#fff;margin-bottom:16px;font-weight:600}
 footer a:hover{color:#fff}
 footer ul{list-style:none;display:grid;gap:8px}
-.just{font-family:var(--display);font-weight:800;font-size:44px;letter-spacing:.02em;color:#fff;line-height:1;font-stretch:100%}
-.just i{display:inline-block;width:.42em;height:.12em;background:#fff;vertical-align:baseline;margin-right:.04em;border-radius:0 0 0 .08em;transform:skewX(-20deg)}
-.f-bottom{margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;font-size:12px;color:rgba(255,255,255,.45)}
 .socials{display:flex;gap:12px;margin-top:20px}
 .socials a{width:40px;height:40px;border:1px solid rgba(255,255,255,.2);border-radius:50%;display:grid;place-items:center;transition:background .3s,color .3s}
 .socials a:hover{background:#fff;color:var(--ink)}
@@ -389,3 +386,11 @@ footer ul{list-style:none;display:grid;gap:8px}
 .dep-scroll .dep{margin:0}
 /* Ícones das redes sem borda */
 .socials a{border:0}
+/* Rodapé no mesmo formato do Matera */
+footer{padding-block:60px 36px}
+@media (min-width:1100px){.f-grid{grid-template-columns:1fr auto auto auto;column-gap:64px}.f-grid li{white-space:nowrap}}
+.f-brand{color:#fff;font-size:28px}
+.f-brand .bshape{color:#fff;width:26px;height:38px}
+.f-brand small{color:rgba(255,255,255,.6)}
+.f-grid .socials{margin-top:24px}
+.f-legal{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:11px;line-height:1.7;color:rgba(255,255,255,.4);letter-spacing:.04em}
