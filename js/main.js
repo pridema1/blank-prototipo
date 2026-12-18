@@ -44,15 +44,6 @@
     });
   });
 
-  /* Door colour picker */
-  const sec = document.getElementById('porta'), name = document.querySelector('.door-name');
-  document.querySelectorAll('.sw').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('.sw').forEach(x => x.setAttribute('aria-pressed', x === b));
-    document.documentElement.style.setProperty('--door', b.dataset.color);
-    sec.style.background = b.dataset.bg;
-    name.textContent = 'Porta ' + b.dataset.name.toLowerCase();
-  }));
-
   /* Mobile menu */
   const nav = document.getElementById('nav'), burger = nav.querySelector('.burger');
   burger.addEventListener('click', () => {
@@ -198,9 +189,6 @@
   });
 
   /* Distance bars */
-
-  /* Door entrance: halves slide in */
-  gsap.from('.door .top', { x: -60, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.door', start: 'top 80%' } });
 
   /* Manifesto slide words */
   gsap.utils.toArray('[data-slide]').forEach(s => {
